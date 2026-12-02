@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHARS RM | 01290 Récords • EPK & Contrataciones</title>
+    <meta name="description" content="Electronic Press Kit oficial y canal de contrataciones de Chars RM (01290 Récords). Hip-Hop, Boom-Bap, G-Funk y Urbano desde CDMX.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Oswald (Títulos), Montserrat (Subtítulos), Inter (Cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090B',
+                        charcoal: '#141417',
+                        surface: '#1A1A1F',
+                        surfaceHover: '#24242B',
+                        limeNeon: '#CCFF00',
+                        limeDark: '#A3E635',
+                    },
+                    fontFamily: {
+                        display: ['Oswald', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "radial-gradient(rgba(204, 255, 0, 0.08) 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-gray-100 font-sans antialiased selection:bg-limeNeon selection:text-obsidian overflow-x-hidden">
+
+    <!-- Notificación Flotante (Toast Message Box) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-surface border border-limeNeon/60 text-white px-5 py-3.5 rounded-xl shadow-2xl shadow-limeNeon/10 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-limeNeon/20 text-limeNeon flex items-center justify-center shrink-0">
+                <i id="toast-icon" class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="font-heading font-bold text-sm text-white">Acción completada</p>
+                <p id="toast-message" class="text-xs text-gray-400">Enlace copiado al portapapeles.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Ficha Técnica (Rider Básico) -->
+    <div id="rider-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-charcoal border border-limeNeon/40 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-limeNeon"></span>
+                    <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">Ficha Técnica / Rider Básico</h3>
+                </div>
+                <button type="button" onclick="toggleRiderModal(false)" aria-label="Cerrar ficha técnica" class="w-8 h-8 rounded-lg bg-surface hover:bg-surfaceHover text-gray-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-sm text-gray-300">
+                <div class="bg-surface rounded-xl p-4 border border-white/10">
+                    <p class="font-heading font-bold text-xs uppercase tracking-wider text-limeNeon mb-1.5">Audio & Microfonía</p>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
+                        <li>• 1 a 2 micrófonos inalámbricos profesionales (Shure SM58 / Beta 58A o equivalente).</li>
+                        <li>• Monitoreo de piso (mínimo 1 cuña frontal con mezcla limpia de voz + pista).</li>
+                        <li>• Conexión estéreo para DJ / tornamesas o reproducción WAV/MP3 desde cabina (RCA / XLR).</li>
+                    </ul>
+                </div>
+                <div class="bg-surface rounded-xl p-4 border border-white/10">
+                    <p class="font-heading font-bold text-xs uppercase tracking-wider text-limeNeon mb-1.5">Logística & Prueba de Sonido</p>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
+                        <li>• Soundcheck recomendado de 15 minutos previo a apertura de puertas.</li>
+                        <li>• Acceso a camerino o área resguardada para 2 a 3 integrantes (Artista + DJ + Management).</li>
+                        <li>• Hidratación básica en escenario (agua embotellada).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="copyRiderText()" class="flex-1 py-3 px-4 rounded-xl bg-limeNeon hover:bg-limeDark text-obsidian font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copiar Rider Técnico</span>
+                </button>
+                <button type="button" onclick="toggleRiderModal(false)" class="py-3 px-5 rounded-xl bg-surface hover:bg-surfaceHover text-white border border-white/15 font-heading font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de Navegación Superior -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo / Marca -->
+            <a href="#inicio" class="flex items-center gap-2.5 group">
+                <span class="w-3 h-3 rounded-sm bg-limeNeon inline-block transform group-hover:rotate-45 transition-transform"></span>
+                <span class="font-display font-bold text-2xl tracking-wider text-white">CHARS <span class="text-limeNeon">RM</span></span>
+                <span class="hidden sm:inline-block text-[10px] font-heading font-bold tracking-widest uppercase px-2 py-0.5 rounded bg-white/10 text-gray-300 border border-white/10">01290 RÉCORDS</span>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+                <a href="#musica" class="hover:text-limeNeon transition-colors">Música</a>
+                <a href="#galeria" class="hover:text-limeNeon transition-colors">Galería</a>
+                <a href="#bio" class="hover:text-limeNeon transition-colors">Trayectoria</a>
+                <a href="#redes" class="hover:text-limeNeon transition-colors">Redes</a>
+                <a href="#contrataciones" class="hover:text-limeNeon transition-colors">Contrataciones</a>
+            </nav>
+
+            <!-- Accesos Rápidos Navbar (4 Redes + CTA) -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <a href="https://open.spotify.com/artist/6UKMvrkVtr7J9MAgP3BUrw?si=U1b6-D-rTrKwvU867lAEmA&utm_source=copy-link&sci=spotify%3Acard-config%3A7HdVMZYtkZX4n5xo2n8EiE" target="_blank" rel="noopener noreferrer" aria-label="Spotify de Chars RM" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-surface hover:bg-surfaceHover border border-white/10 flex items-center justify-center text-gray-300 hover:text-limeNeon transition-all">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/charsrm_?dmpr=MTJwOXF5MTJwaGNmNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Chars RM" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-surface hover:bg-surfaceHover border border-white/10 flex items-center justify-center text-gray-300 hover:text-limeNeon transition-all">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://www.tiktok.com/@charsrm4?_r=1&_t=ZS-9BsjmPUEBL3" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Chars RM" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-surface hover:bg-surfaceHover border border-white/10 flex items-center justify-center text-gray-300 hover:text-limeNeon transition-all">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/share/1FG7wfZqdA/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Chars RM" class="hidden xs:flex sm:flex w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-surface hover:bg-surfaceHover border border-white/10 items-center justify-center text-gray-300 hover:text-limeNeon transition-all">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="#contrataciones" class="bg-limeNeon hover:bg-limeDark text-obsidian font-heading font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-lg transition-all shadow-lg shadow-limeNeon/20 ml-1">
+                    Booking
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION IMPACTANTE -->
+    <section id="inicio" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden bg-grid-pattern bg-[size:28px_28px]">
+        <!-- Fondo atmosférico sutil con retrato oficial -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <img src="188537.png" alt="" aria-hidden="true" class="w-full h-full object-cover object-top opacity-15 scale-105 filter grayscale contrast-125" onerror="this.style.display='none'">
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/85 to-obsidian"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/75 to-obsidian/60"></div>
+        </div>
+
+        <!-- Resplandores ambientales de fondo -->
+        <div class="absolute top-1/4 -left-32 w-80 h-80 bg-limeNeon/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-limeNeon/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Columna Principal de Texto -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Badge Ubicación y Sello -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/90 border border-limeNeon/40 mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-limeNeon animate-pulse"></span>
+                        <span class="font-heading font-bold text-xs tracking-widest uppercase text-limeNeon">01290 RÉCORDS • ARTISTA OFICIAL</span>
+                    </div>
+
+                    <!-- Nombre Artístico -->
+                    <h1 class="font-display font-bold text-6xl sm:text-7xl md:text-8xl tracking-tight text-white uppercase leading-[0.95] mb-4">
+                        CHARS <span class="text-transparent bg-clip-text bg-gradient-to-r from-limeNeon to-limeDark">RM</span>
+                    </h1>
+
+                    <!-- Subtítulo Propuesta Sonora -->
+                    <p class="font-heading font-bold text-base sm:text-xl tracking-wide text-gray-200 uppercase mb-5">
+                        Hip-Hop <span class="text-limeNeon mx-1">•</span> Boom-Bap <span class="text-limeNeon mx-1">•</span> G-Funk <span class="text-limeNeon mx-1">•</span> Rap &amp; Fusión Urbana
+                    </p>
+
+                    <p class="text-gray-300 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed mb-7">
+                        Más de 6 años de experiencia en escenarios y festivales de la Ciudad de México. Ejecución vocal en una sola toma, presencia escénica auténtica y versatilidad total (boom-bap, G-funk, R&amp;B y fusión urbana) para eventos y showcases en CDMX, Estado de México y toda la República.
+                    </p>
+
+                    <!-- Barra Destacada de Acceso Directo a las 4 Plataformas Oficiales -->
+                    <div class="mb-8">
+                        <p class="text-[11px] font-heading font-bold uppercase tracking-widest text-gray-400 mb-3">
+                            Plataformas &amp; Redes Oficiales
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-xl mx-auto lg:mx-0">
+                            <!-- Spotify -->
+                            <a href="https://open.spotify.com/artist/6UKMvrkVtr7J9MAgP3BUrw?si=U1b6-D-rTrKwvU867lAEmA&utm_source=copy-link&sci=spotify%3Acard-config%3A7HdVMZYtkZX4n5xo2n8EiE" target="_blank" rel="noopener noreferrer" class="group px-3.5 py-2.5 rounded-xl bg-charcoal hover:bg-surface border border-white/15 hover:border-limeNeon transition-all flex items-center justify-center sm:justify-start gap-2.5">
+                                <svg class="w-5 h-5 text-[#1DB954] group-hover:text-limeNeon transition-colors fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                                <div class="text-left overflow-hidden">
+                                    <span class="block font-heading font-bold text-xs text-white leading-tight">Spotify</span>
+                                    <span class="block text-[10px] text-gray-400 truncate">Chars RM</span>
+                                </div>
+                            </a>
+
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/charsrm_?dmpr=MTJwOXF5MTJwaGNmNw==" target="_blank" rel="noopener noreferrer" class="group px-3.5 py-2.5 rounded-xl bg-charcoal hover:bg-surface border border-white/15 hover:border-limeNeon transition-all flex items-center justify-center sm:justify-start gap-2.5">
+                                <svg class="w-5 h-5 text-pink-500 group-hover:text-limeNeon transition-colors fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                <div class="text-left overflow-hidden">
+                                    <span class="block font-heading font-bold text-xs text-white leading-tight">Instagram</span>
+                                    <span class="block text-[10px] text-gray-400 truncate">@charsrm_</span>
+                                </div>
+                            </a>
+
+                            <!-- TikTok -->
+                            <a href="https://www.tiktok.com/@charsrm4?_r=1&_t=ZS-9BsjmPUEBL3" target="_blank" rel="noopener noreferrer" class="group px-3.5 py-2.5 rounded-xl bg-charcoal hover:bg-surface border border-white/15 hover:border-limeNeon transition-all flex items-center justify-center sm:justify-start gap-2.5">
+                                <svg class="w-5 h-5 text-white group-hover:text-limeNeon transition-colors fill-current shrink-0" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                                <div class="text-left overflow-hidden">
+                                    <span class="block font-heading font-bold text-xs text-white leading-tight">TikTok</span>
+                                    <span class="block text-[10px] text-gray-400 truncate">@charsrm4</span>
+                                </div>
+                            </a>
+
+                            <!-- Facebook -->
+                            <a href="https://www.facebook.com/share/1FG7wfZqdA/" target="_blank" rel="noopener noreferrer" class="group px-3.5 py-2.5 rounded-xl bg-charcoal hover:bg-surface border border-white/15 hover:border-limeNeon transition-all flex items-center justify-center sm:justify-start gap-2.5">
+                                <svg class="w-5 h-5 text-[#1877F2] group-hover:text-limeNeon transition-colors fill-current shrink-0" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                <div class="text-left overflow-hidden">
+                                    <span class="block font-heading font-bold text-xs text-white leading-tight">Facebook</span>
+                                    <span class="block text-[10px] text-gray-400 truncate">Oficial</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción Principales (CTA) -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#contrataciones" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-limeNeon hover:bg-limeDark text-obsidian font-heading font-extrabold text-sm uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-xl shadow-limeNeon/20 flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-calendar-check text-base"></i>
+                            <span>Contrataciones y Eventos</span>
+                        </a>
+
+                        <a href="#musica" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-surface/90 hover:bg-surfaceHover text-white border border-white/15 hover:border-limeNeon/50 font-heading font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-headphones text-limeNeon text-base"></i>
+                            <span>Escuchar Catálogo</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Visual / Showcase Cover Art Principal (360617.jpg) -->
+                <div class="lg:col-span-5">
+                    <div class="relative max-w-md mx-auto">
+                        <!-- Resplandor verde lima neón -->
+                        <div class="absolute -inset-3 rounded-3xl bg-limeNeon/20 blur-2xl pointer-events-none"></div>
+                        <!-- Marco decorativo desplazamiento urbano -->
+                        <div class="absolute -inset-2 rounded-2xl border border-limeNeon/40 transform rotate-2 pointer-events-none"></div>
+                        
+                        <div class="relative bg-charcoal border border-limeNeon/30 rounded-2xl p-4 sm:p-5 shadow-2xl overflow-hidden">
+                            <!-- Etiqueta superior -->
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                                <span class="text-[11px] font-heading font-bold uppercase tracking-widest text-limeNeon flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-limeNeon"></span>
+                                    01290 RÉCORDS • ARTISTA OFICIAL
+                                </span>
+                                <span class="text-[11px] font-mono text-gray-300 bg-white/5 px-2 py-0.5 rounded border border-white/10">EPK 2026</span>
+                            </div>
+
+                            <!-- Imagen Principal Cover Art 360617.jpg -->
+                            <div onclick="openLightbox('360617.jpg', 'Identidad 01290 — Escucha Ya', 'Cover Oficial • Arte principal para carteles, flyers y difusión digital de Chars RM.')" class="group relative rounded-xl overflow-hidden border border-white/15 bg-obsidian aspect-square mb-4 cursor-pointer">
+                                <img src="360617.jpg" alt="Chars RM - Identidad 01290 Cover Oficial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x600/141417/CCFF00?text=CHARS+RM+01290';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+                                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded-md bg-limeNeon text-obsidian font-heading font-extrabold text-[10px] uppercase tracking-wider shadow-lg">
+                                        Cover Oficial
+                                    </span>
+                                    <span class="w-8 h-8 rounded-lg bg-obsidian/80 border border-white/20 text-white group-hover:text-limeNeon flex items-center justify-center text-xs backdrop-blur-sm transition-colors">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Enlaces rápidos en tarjeta -->
+                            <div class="grid grid-cols-2 gap-2.5 text-xs font-heading font-bold">
+                                <a href="#galeria" class="bg-surface hover:bg-surfaceHover rounded-xl p-3 border border-white/10 hover:border-limeNeon/40 transition-colors flex items-center justify-between group">
+                                    <div>
+                                        <span class="block text-gray-400 text-[10px] uppercase">Press Kit Visual</span>
+                                        <span class="text-white group-hover:text-limeNeon transition-colors">Ver Galería (6)</span>
+                                    </div>
+                                    <i class="fa-solid fa-images text-limeNeon"></i>
+                                </a>
+                                <div class="bg-surface rounded-xl p-3 border border-white/10">
+                                    <span class="block text-gray-400 text-[10px] uppercase">Cobertura</span>
+                                    <span class="text-limeNeon">CDMX / Nacional</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MÚSICA Y LANZAMIENTOS (SPOTIFY) -->
+    <section id="musica" class="py-20 bg-charcoal border-y border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="flex items-center gap-2 text-limeNeon font-heading font-bold text-xs tracking-widest uppercase mb-3">
+                        <span class="w-6 h-0.5 bg-limeNeon"></span>
+                        <span>Catálogo &amp; Streaming</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white">
+                        Música y <span class="text-limeNeon">Lanzamientos</span>
+                    </h2>
+                </div>
+
+                <!-- Botón externo a perfil completo de Spotify -->
+                <a href="https://open.spotify.com/artist/6UKMvrkVtr7J9MAgP3BUrw?si=U1b6-D-rTrKwvU867lAEmA&utm_source=copy-link&sci=spotify%3Acard-config%3A7HdVMZYtkZX4n5xo2n8EiE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#1DB954] hover:bg-[#1ed760] text-obsidian font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#1DB954]/20">
+                    <i class="fa-brands fa-spotify text-lg"></i>
+                    <span>Abrir Perfil Completo en Spotify</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Reproductor Embebido Oficial de Spotify -->
+                <div class="lg:col-span-7 bg-obsidian border border-white/10 rounded-2xl p-3 sm:p-4 shadow-2xl">
+                    <iframe 
+                        style="border-radius:12px" 
+                        src="https://open.spotify.com/embed/artist/6UKMvrkVtr7J9MAgP3BUrw?utm_source=generator&theme=0" 
+                        width="100%" 
+                        height="395" 
+                        frameBorder="0" 
+                        allowfullscreen="" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy"
+                        title="Reproductor de Spotify de Chars RM">
+                    </iframe>
+                </div>
+
+                <!-- Tarjetas de Lanzamientos Destacados -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Lanzamiento 1: Café Canela -->
+                    <div class="bg-surface border border-limeNeon/35 hover:border-limeNeon transition-colors rounded-2xl p-6 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded bg-limeNeon text-obsidian font-heading font-extrabold text-[10px] uppercase tracking-wider">
+                                Single Destacado
+                            </span>
+                            <span class="text-xs font-mono text-gray-400">01290 Récords</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-2">
+                            "Café Canela"
+                        </h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                            Ritmos cálidos, cadencia envolvente y barras honestas que capturan la esencia sonora y atmosférica de Chars RM.
+                        </p>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-gray-400">Hip-Hop / G-Funk</span>
+                            <a href="https://open.spotify.com/artist/6UKMvrkVtr7J9MAgP3BUrw?si=U1b6-D-rTrKwvU867lAEmA&utm_source=copy-link&sci=spotify%3Acard-config%3A7HdVMZYtkZX4n5xo2n8EiE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#1DB954]/15 hover:bg-[#1DB954] text-[#1DB954] hover:text-obsidian font-heading font-bold text-xs uppercase tracking-wider transition-all">
+                                <i class="fa-brands fa-spotify"></i>
+                                <span>Escuchar en Spotify</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Lanzamiento 2: Carta de despedida -->
+                    <div class="bg-surface border border-white/15 hover:border-limeNeon transition-colors rounded-2xl p-6 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded bg-white/10 text-limeNeon border border-limeNeon/30 font-heading font-extrabold text-[10px] uppercase tracking-wider">
+                                Lanzamiento Clave
+                            </span>
+                            <span class="text-xs font-mono text-gray-400">01290 Récords</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-2">
+                            "Carta de despedida"
+                        </h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                            Interpretación cruda y emotiva con ejecución vocal en una sola toma, demostrando peso lírico y conexión directa con la audiencia.
+                        </p>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-gray-400">Boom-Bap / Rap</span>
+                            <a href="https://open.spotify.com/artist/6UKMvrkVtr7J9MAgP3BUrw?si=U1b6-D-rTrKwvU867lAEmA&utm_source=copy-link&sci=spotify%3Acard-config%3A7HdVMZYtkZX4n5xo2n8EiE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#1DB954]/15 hover:bg-[#1DB954] text-[#1DB954] hover:text-obsidian font-heading font-bold text-xs uppercase tracking-wider transition-all">
+                                <i class="fa-brands fa-spotify"></i>
+                                <span>Escuchar en Spotify</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 2.5 GALERÍA & PRESS KIT VISUAL (6 FOTOGRAFÍAS OFICIALES) -->
+    <section id="galeria" class="py-20 bg-obsidian relative border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Encabezado de Sección -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 text-limeNeon font-heading font-bold text-xs tracking-widest uppercase mb-3">
+                        <span class="w-6 h-0.5 bg-limeNeon"></span>
+                        <span>Material Gráfico &amp; Prensa</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white">
+                        Galería &amp; <span class="text-limeNeon">Press Kit Visual</span>
+                    </h2>
+                </div>
+                <p class="text-gray-400 text-sm max-w-md">
+                    Fotografías oficiales y arte editorial de alta calidad disponibles para difusión en medios, flyers, carteles de eventos y programación de festivales. Haz clic en cualquier imagen para ampliarla.
+                </p>
+            </div>
+
+            <!-- Grid Editorial Asimétrico Superior (3 Piezas Principales) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+                
+                <!-- 1. Editorial Press Feature (355326.jpg) - Columna Izquierda Destacada -->
+                <div onclick="openLightbox('355326.jpg', 'La Corona se Dibuja con Autenticidad y Barras', 'Press Feature Editorial • Dualidad entre porte sofisticado y raíz urbana: La sofisticación no significa desconexión.')" class="lg:col-span-5 group bg-charcoal border border-white/10 hover:border-limeNeon transition-all duration-300 rounded-2xl overflow-hidden flex flex-col cursor-pointer shadow-xl">
+                    <div class="relative overflow-hidden bg-surface aspect-[3/4]">
+                        <img src="355326.jpg" alt="Chars RM - La Corona se Dibuja con Autenticidad y Barras" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x800/141417/CCFF00?text=CHARS+RM+EDITORIAL';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent opacity-70"></div>
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 rounded-lg bg-limeNeon text-obsidian font-heading font-extrabold text-[10px] uppercase tracking-wider shadow-md">
+                                Editorial Press Feature
+                            </span>
+                        </div>
+                        <button type="button" aria-label="Ampliar fotografía editorial" class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-obsidian/80 border border-white/20 text-white group-hover:text-limeNeon group-hover:border-limeNeon flex items-center justify-center backdrop-blur-sm transition-colors">
+                            <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[11px] font-mono text-limeNeon uppercase tracking-wider mb-1.5">Concepto &amp; Dirección Visual</p>
+                            <h3 class="font-display font-bold text-2xl uppercase text-white mb-2 group-hover:text-limeNeon transition-colors">
+                                La Corona se Dibuja con Autenticidad y Barras
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                                Sofisticación y raíz callejera en equilibrio. <span class="text-gray-200 italic">"La sofisticación no significa desconexión"</span> — una postura firme que refleja madurez artística y respeto por el barrio.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-heading font-bold text-gray-300">
+                            <span>Uso: Prensa &amp; Reseñas</span>
+                            <span class="text-limeNeon group-hover:translate-x-1 transition-transform">Ampliar →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha Apilada: Cover Principal (360617.jpg) + Retrato de Estudio Cálido (354668.jpg) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- 2. Foto Principal / Cover Art (360617.jpg) -->
+                    <div onclick="openLightbox('360617.jpg', 'Identidad 01290 — Escucha Ya', 'Cover Oficial • Arte principal con corona y laureles neón para carteles, flyers y plataformas digitales.')" class="group bg-charcoal border border-white/10 hover:border-limeNeon transition-all duration-300 rounded-2xl overflow-hidden flex flex-col cursor-pointer shadow-xl">
+                        <div class="relative overflow-hidden bg-surface aspect-square">
+                            <img src="360617.jpg" alt="Identidad 01290 - Escucha Ya" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x600/141417/CCFF00?text=IDENTIDAD+01290';">
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-lg bg-obsidian/90 border border-limeNeon text-limeNeon font-heading font-extrabold text-[10px] uppercase tracking-wider backdrop-blur-sm">
+                                    Cover Oficial
+                                </span>
+                            </div>
+                            <button type="button" aria-label="Ampliar cover oficial" class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-obsidian/80 border border-white/20 text-white group-hover:text-limeNeon group-hover:border-limeNeon flex items-center justify-center backdrop-blur-sm transition-colors">
+                                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <p class="text-[11px] font-mono text-limeNeon uppercase tracking-wider mb-1">Gráfico Principal</p>
+                                <h3 class="font-display font-bold text-xl uppercase text-white mb-2 group-hover:text-limeNeon transition-colors">
+                                    Identidad 01290 — Escucha Ya
+                                </h3>
+                                <p class="text-xs text-gray-400 leading-relaxed">
+                                    Arte insignia en alto contraste blanco, negro y aura verde lima neón. Ideal para banners de lanzamiento y difusión en redes.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-heading font-bold text-gray-300">
+                                <span>Uso: Flyers &amp; Streaming</span>
+                                <span class="text-limeNeon group-hover:translate-x-1 transition-transform">Ver HD →</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Retrato de Estudio (354668.jpg) -->
+                    <div onclick="openLightbox('354668.jpg', 'Esencia & Enfoque', 'Foto Oficial de Prensa • Retrato de estudio en tonos cálidos para lineups, entrevistas y perfil editorial.')" class="group bg-charcoal border border-white/10 hover:border-limeNeon transition-all duration-300 rounded-2xl overflow-hidden flex flex-col cursor-pointer shadow-xl">
+                        <div class="relative overflow-hidden bg-surface aspect-[3/4] sm:aspect-square">
+                            <img src="354668.jpg" alt="Chars RM - Esencia y Enfoque Retrato de Estudio" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x750/141417/CCFF00?text=ESENCIA+Y+ENFOQUE';">
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-lg bg-obsidian/90 border border-white/20 text-white font-heading font-extrabold text-[10px] uppercase tracking-wider backdrop-blur-sm">
+                                    Retrato Oficial
+                                </span>
+                            </div>
+                            <button type="button" aria-label="Ampliar retrato oficial" class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-obsidian/80 border border-white/20 text-white group-hover:text-limeNeon group-hover:border-limeNeon flex items-center justify-center backdrop-blur-sm transition-colors">
+                                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <p class="text-[11px] font-mono text-limeNeon uppercase tracking-wider mb-1">Retrato de Estudio</p>
+                                <h3 class="font-display font-bold text-xl uppercase text-white mb-2 group-hover:text-limeNeon transition-colors">
+                                    Esencia &amp; Enfoque
+                                </h3>
+                                <p class="text-xs text-gray-400 leading-relaxed">
+                                    Retrato editorial de estudio en iluminación cálida con hoodie terracota, gafas tintadas y detalles distintivos de identidad.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-heading font-bold text-gray-300">
+                                <span>Uso: Carteles &amp; Entrevistas</span>
+                                <span class="text-limeNeon group-hover:translate-x-1 transition-transform">Ver HD →</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner informativo de disponibilidad de prensa -->
+                    <div class="sm:col-span-2 bg-surface border border-limeNeon/25 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-limeNeon/15 border border-limeNeon/30 text-limeNeon flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-camera-retro text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="font-heading font-bold text-sm text-white uppercase">Kit de Prensa Listo para Promotores</p>
+                                <p class="text-xs text-gray-400">Todas las fotografías cuentan con autorización oficial para anuncios de eventos y medios.</p>
+                            </div>
+                        </div>
+                        <a href="#contrataciones" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-limeNeon hover:bg-limeDark text-obsidian font-heading font-extrabold text-xs uppercase tracking-wider text-center transition-colors shrink-0">
+                            Solicitar Fecha
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 4. Sesión Estudio Gris — Serie Urbana (3 Fotos: 188542.png, 188536.png, 188537.png) -->
+            <div class="bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+                    <div>
+                        <span class="text-[11px] font-mono text-limeNeon uppercase tracking-widest">Lookbook Oficial • Backdrop Estudio</span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase text-white mt-0.5">
+                            Sesión Estudio Gris — <span class="text-limeNeon">Serie Urbana</span>
+                        </h3>
+                    </div>
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-white/10 text-xs font-heading font-bold text-gray-300">
+                        <i class="fa-solid fa-layer-group text-limeNeon"></i>
+                        <span>3 Tomas Disponibles para Flyers</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <!-- Foto Serie 1: 188542.png -->
+                    <div onclick="openLightbox('188542.png', 'Sesión Estudio Gris — Toma 01 (Actitud Urbana)', 'Foto Oficial para Flyers & Carteles • Serie de estudio con ciclorama gris, hoodie coral y gorra naranja.')" class="group relative rounded-xl overflow-hidden bg-surface border border-white/10 hover:border-limeNeon transition-all cursor-pointer">
+                        <div class="aspect-[4/5] overflow-hidden">
+                            <img src="188542.png" alt="Chars RM - Sesión Estudio Gris Toma 01" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x750/1A1A1F/CCFF00?text=SERIE+URBANA+01';">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-85 group-hover:opacity-75 transition-opacity"></div>
+                        <div class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-obsidian/80 border border-white/20 text-white group-hover:text-limeNeon flex items-center justify-center text-xs backdrop-blur-sm">
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <span class="inline-block px-2 py-0.5 rounded bg-limeNeon text-obsidian font-heading font-extrabold text-[10px] uppercase tracking-wider mb-1">
+                                Toma 01 • Full Frame
+                            </span>
+                            <p class="font-heading font-bold text-sm text-white">Actitud &amp; Presencia Urbana</p>
+                            <p class="text-[11px] text-gray-300">Ideal para carteles y lineups</p>
+                        </div>
+                    </div>
+
+                    <!-- Foto Serie 2: 188536.png -->
+                    <div onclick="openLightbox('188536.png', 'Sesión Estudio Gris — Toma 02 (Sello 01290)', 'Foto Oficial para Flyers & Carteles • Retrato medio de estudio listo para recorte o montaje gráfico en eventos.')" class="group relative rounded-xl overflow-hidden bg-surface border border-white/10 hover:border-limeNeon transition-all cursor-pointer">
+                        <div class="aspect-[4/5] overflow-hidden">
+                            <img src="188536.png" alt="Chars RM - Sesión Estudio Gris Toma 02" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x750/1A1A1F/CCFF00?text=SERIE+URBANA+02';">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-85 group-hover:opacity-75 transition-opacity"></div>
+                        <div class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-obsidian/80 border border-white/20 text-white group-hover:text-limeNeon flex items-center justify-center text-xs backdrop-blur-sm">
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <span class="inline-block px-2 py-0.5 rounded bg-limeNeon text-obsidian font-heading font-extrabold text-[10px] uppercase tracking-wider mb-1">
+                                Toma 02 • Plano Medio
+                            </span>
+                            <p class="font-heading font-bold text-sm text-white">Identidad &amp; Código de Barrio</p>
+                            <p class="text-[11px] text-gray-300">Fondo limpio para diseño gráfico</p>
+                        </div>
+                    </div>
+
+                    <!-- Foto Serie 3: 188537.png -->
+                    <div onclick="openLightbox('188537.png', 'Sesión Estudio Gris — Toma 03 (Close-Up Oficial)', 'Foto Oficial de Perfil & Prensa • Close-up frontal en estudio para avatares de festivales y comunicados.')" class="group relative rounded-xl overflow-hidden bg-surface border border-white/10 hover:border-limeNeon transition-all cursor-pointer">
+                        <div class="aspect-[4/5] overflow-hidden">
+                            <img src="188537.png" alt="Chars RM - Sesión Estudio Gris Toma 03" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x750/1A1A1F/CCFF00?text=SERIE+URBANA+03';">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-85 group-hover:opacity-75 transition-opacity"></div>
+                        <div class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-obsidian/80 border border-white/20 text-white group-hover:text-limeNeon flex items-center justify-center text-xs backdrop-blur-sm">
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <span class="inline-block px-2 py-0.5 rounded bg-limeNeon text-obsidian font-heading font-extrabold text-[10px] uppercase tracking-wider mb-1">
+                                Toma 03 • Close-Up
+                            </span>
+                            <p class="font-heading font-bold text-sm text-white">Perfil Frontal de Artista</p>
+                            <p class="text-[11px] text-gray-300">Ideal para avatares y prensa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. PROPUESTA EN VIVO & TRAYECTORIA -->
+    <section id="bio" class="py-20 bg-obsidian relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Narrativa / Propuesta en Vivo -->
+                <div class="lg:col-span-7">
+                    <div class="flex items-center gap-2 text-limeNeon font-heading font-bold text-xs tracking-widest uppercase mb-3">
+                        <span class="w-6 h-0.5 bg-limeNeon"></span>
+                        <span>Propuesta en Vivo &amp; Trayectoria</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white mb-6">
+                        6 años dominando el escenario con <span class="text-limeNeon">ejecución real</span>
+                    </h2>
+                    <div class="space-y-4 text-gray-300 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            Originario de la alcaldía Álvaro Obregón (CDMX), <strong class="text-white font-semibold">Chars RM</strong> respalda su proyecto con <strong class="text-limeNeon font-semibold">6 años de experiencia ininterrumpida en escenarios, foros independientes y festivales</strong> de la Ciudad de México y el Estado de México.
+                        </p>
+                        <p>
+                            Su propuesta escénica se distingue por una <strong class="text-white font-semibold">ejecución vocal en una sola toma</strong> —sin apoyos pregrabados que resten autenticidad—, proyección contundente y control total del público. Bajo el sello <strong class="text-white font-semibold">01290 Récords</strong>, fusiona boom-bap, G-funk, hardcore rap, R&amp;B, reggaetón y corridos tumbados para adaptarse con naturalidad a festivales masivos, clubes nocturnos y showcases privados.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pilares de Escenario (Stats & Diferenciadores) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-charcoal border border-white/10 hover:border-limeNeon/40 transition-colors rounded-2xl p-6 flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-xl bg-limeNeon/10 border border-limeNeon/30 text-limeNeon flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-microphone-lines text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-white">6 Años en Escena</p>
+                            <p class="text-sm text-gray-400 font-medium">Trayectoria probada en foros y festivales de CDMX</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-charcoal border border-white/10 hover:border-limeNeon/40 transition-colors rounded-2xl p-6 flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-xl bg-limeNeon/10 border border-limeNeon/30 text-limeNeon flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bolt text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-white">Voz en Una Sola Toma</p>
+                            <p class="text-sm text-gray-400 font-medium">Ejecución vocal cruda, respiración y presencia escénica</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-charcoal border border-white/10 hover:border-limeNeon/40 transition-colors rounded-2xl p-6 flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-xl bg-limeNeon/10 border border-limeNeon/30 text-limeNeon flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-sliders text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-white">Versatilidad Total</p>
+                            <p class="text-sm text-gray-400 font-medium">Eventos urbanos, festivales y showcases en toda la República</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN DE REDES OFICIALES ("CONECTA & SIGUE EL MOVIMIENTO") -->
+    <section id="redes" class="py-20 bg-charcoal border-y border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 text-limeNeon font-heading font-bold text-xs tracking-widest uppercase mb-3">
+                    <span class="w-4 h-0.5 bg-limeNeon"></span>
+                    <span>Comunidad &amp; Alcance Digital</span>
+                    <span class="w-4 h-0.5 bg-limeNeon"></span>
+                </div>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white mb-3">
+                    Conecta &amp; <span class="text-limeNeon">Sigue el Movimiento</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Verifica métricas, sesiones en vivo, adelantos inéditos y actividad reciente en los canales oficiales de Chars RM.
+                </p>
+            </div>
+
+            <!-- Grid de 4 Tarjetas Interactivas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Tarjeta Spotify -->
+                <a href="https://open.spotify.com/artist/6UKMvrkVtr7J9MAgP3BUrw?si=U1b6-D-rTrKwvU867lAEmA&utm_source=copy-link&sci=spotify%3Acard-config%3A7HdVMZYtkZX4n5xo2n8EiE" target="_blank" rel="noopener noreferrer" class="group bg-surface border border-white/10 hover:border-limeNeon hover:-translate-y-1 transition-all duration-300 rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-[#1DB954]/15 group-hover:bg-limeNeon text-[#1DB954] group-hover:text-obsidian transition-colors flex items-center justify-center">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-gray-500 group-hover:text-limeNeon transition-colors"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-1">Spotify</h3>
+                        <p class="text-xs font-mono text-limeNeon mb-3">Perfil de Artista Verificado</p>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Discografía oficial, sencillos, colaboraciones y playlists destacadas de 01290 Récords.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 text-xs font-heading font-bold uppercase tracking-wider text-gray-300 group-hover:text-limeNeon transition-colors">
+                        Escuchar catálogo →
+                    </div>
+                </a>
+
+                <!-- Tarjeta Instagram -->
+                <a href="https://www.instagram.com/charsrm_?dmpr=MTJwOXF5MTJwaGNmNw==" target="_blank" rel="noopener noreferrer" class="group bg-surface border border-white/10 hover:border-limeNeon hover:-translate-y-1 transition-all duration-300 rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/15 group-hover:bg-limeNeon text-pink-500 group-hover:text-obsidian transition-colors flex items-center justify-center">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-gray-500 group-hover:text-limeNeon transition-colors"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-1">Instagram</h3>
+                        <p class="text-xs font-mono text-limeNeon mb-3">@charsrm_</p>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Fechas confirmadas, clips de shows en vivo, estudio y contacto directo vía mensaje directo.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 text-xs font-heading font-bold uppercase tracking-wider text-gray-300 group-hover:text-limeNeon transition-colors">
+                        Seguir en Instagram →
+                    </div>
+                </a>
+
+                <!-- Tarjeta TikTok -->
+                <a href="https://www.tiktok.com/@charsrm4?_r=1&_t=ZS-9BsjmPUEBL3" target="_blank" rel="noopener noreferrer" class="group bg-surface border border-white/10 hover:border-limeNeon hover:-translate-y-1 transition-all duration-300 rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-white/10 group-hover:bg-limeNeon text-white group-hover:text-obsidian transition-colors flex items-center justify-center">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-gray-500 group-hover:text-limeNeon transition-colors"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-1">TikTok</h3>
+                        <p class="text-xs font-mono text-limeNeon mb-3">@charsrm4</p>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Sesiones one-take, freestyles, detrás de cámaras y fragmentos virales de nuevos lanzamientos.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 text-xs font-heading font-bold uppercase tracking-wider text-gray-300 group-hover:text-limeNeon transition-colors">
+                        Ver videos en TikTok →
+                    </div>
+                </a>
+
+                <!-- Tarjeta Facebook -->
+                <a href="https://www.facebook.com/share/1FG7wfZqdA/" target="_blank" rel="noopener noreferrer" class="group bg-surface border border-white/10 hover:border-limeNeon hover:-translate-y-1 transition-all duration-300 rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-[#1877F2]/15 group-hover:bg-limeNeon text-[#1877F2] group-hover:text-obsidian transition-colors flex items-center justify-center">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-gray-500 group-hover:text-limeNeon transition-colors"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-1">Facebook</h3>
+                        <p class="text-xs font-mono text-limeNeon mb-3">Página Oficial • Chars RM</p>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Carteles oficiales de eventos, difusión comunitaria en CDMX/EdoMéx y contacto por Messenger.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 text-xs font-heading font-bold uppercase tracking-wider text-gray-300 group-hover:text-limeNeon transition-colors">
+                        Visitar Facebook →
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CENTRAL DE CONTRATACIONES & BOOKING (CANALIZACIÓN DE EVENTOS) -->
+    <section id="contrataciones" class="py-20 bg-obsidian relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 text-limeNeon font-heading font-bold text-xs tracking-widest uppercase mb-3">
+                    <span class="w-4 h-0.5 bg-limeNeon"></span>
+                    <span>Central de Contrataciones &amp; Booking</span>
+                    <span class="w-4 h-0.5 bg-limeNeon"></span>
+                </div>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4">
+                    Agenda una Fecha con <span class="text-limeNeon">Chars RM</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto mb-5">
+                    Selecciona el formato de contratación, completa los datos de tu evento y genera un resumen ejecutivo listo para enviar directo a management.
+                </p>
+
+                <!-- Botón Rápido Ficha Técnica / Rider Básico -->
+                <button type="button" onclick="toggleRiderModal(true)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface hover:bg-surfaceHover text-gray-200 hover:text-limeNeon border border-white/15 hover:border-limeNeon/50 font-heading font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                    <i class="fa-solid fa-file-audio text-limeNeon"></i>
+                    <span>Ver Ficha Técnica (Rider Básico)</span>
+                </button>
+            </div>
+
+            <!-- Contenedor Principal del Formulario -->
+            <div class="bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-10 shadow-2xl">
+                
+                <!-- Selector Rápido de Formato de Contratación -->
+                <div class="mb-8">
+                    <label class="block text-xs font-heading font-bold uppercase tracking-wider text-gray-300 mb-3">
+                        1. Selecciona el Formato de Contratación
+                    </label>
+                    <div id="format-pills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <button type="button" data-format="Show Completo en Vivo" onclick="selectBookingFormat(this)" class="format-pill active-pill text-left p-3.5 rounded-xl bg-limeNeon text-obsidian border border-limeNeon font-heading font-bold text-xs transition-all cursor-pointer">
+                            <span class="block uppercase tracking-wide">Show Completo en Vivo</span>
+                            <span class="block text-[10px] opacity-80 font-sans font-normal mt-0.5">Set 30-45 min + DJ</span>
+                        </button>
+                        <button type="button" data-format="Showcase / Evento Privado" onclick="selectBookingFormat(this)" class="format-pill text-left p-3.5 rounded-xl bg-surface hover:bg-surfaceHover text-gray-200 border border-white/15 font-heading font-bold text-xs transition-all cursor-pointer">
+                            <span class="block uppercase tracking-wide">Showcase / Evento Privado</span>
+                            <span class="block text-[10px] text-gray-400 font-sans font-normal mt-0.5">Set ágil 15-25 min</span>
+                        </button>
+                        <button type="button" data-format="Festival / Cartel Urbano" onclick="selectBookingFormat(this)" class="format-pill text-left p-3.5 rounded-xl bg-surface hover:bg-surfaceHover text-gray-200 border border-white/15 font-heading font-bold text-xs transition-all cursor-pointer">
+                            <span class="block uppercase tracking-wide">Festival / Cartel Urbano</span>
+                            <span class="block text-[10px] text-gray-400 font-sans font-normal mt-0.5">Escenario masivo / Foro</span>
+                        </button>
+                        <button type="button" data-format="Colaboración / Featuring" onclick="selectBookingFormat(this)" class="format-pill text-left p-3.5 rounded-xl bg-surface hover:bg-surfaceHover text-gray-200 border border-white/15 font-heading font-bold text-xs transition-all cursor-pointer">
+                            <span class="block uppercase tracking-wide">Colaboración / Featuring</span>
+                            <span class="block text-[10px] text-gray-400 font-sans font-normal mt-0.5">Invitado / Estudio</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formulario Interactivo de Solicitud de Fecha -->
+                <form id="booking-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Nombre / Promotora -->
+                        <div>
+                            <label for="contact-name" class="block text-xs font-heading font-bold uppercase tracking-wider text-gray-300 mb-2">
+                                Nombre / Promotora <span class="text-limeNeon">*</span>
+                            </label>
+                            <input type="text" id="contact-name" name="contactName" required placeholder="Ej. Carlos Mendoza / Colectivo Urbano"
+                                class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-limeNeon focus:ring-1 focus:ring-limeNeon transition-colors">
+                        </div>
+
+                        <!-- Ciudad / Venue -->
+                        <div>
+                            <label for="event-city" class="block text-xs font-heading font-bold uppercase tracking-wider text-gray-300 mb-2">
+                                Ciudad / Venue <span class="text-limeNeon">*</span>
+                            </label>
+                            <input type="text" id="event-city" name="eventCity" required placeholder="Ej. CDMX (Foro Indie) / Naucalpan, EdoMéx"
+                                class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-limeNeon focus:ring-1 focus:ring-limeNeon transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Fecha tentativa -->
+                        <div>
+                            <label for="event-date" class="block text-xs font-heading font-bold uppercase tracking-wider text-gray-300 mb-2">
+                                Fecha Tentativa <span class="text-limeNeon">*</span>
+                            </label>
+                            <input type="date" id="event-date" name="eventDate" required
+                                class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 text-white text-sm focus:outline-none focus:border-limeNeon focus:ring-1 focus:ring-limeNeon transition-colors [color-scheme:dark]">
+                        </div>
+
+                        <!-- Tipo de evento (Sincronizado con selector rápido) -->
+                        <div>
+                            <label for="event-type" class="block text-xs font-heading font-bold uppercase tracking-wider text-gray-300 mb-2">
+                                Tipo de Evento / Formato <span class="text-limeNeon">*</span>
+                            </label>
+                            <select id="event-type" name="eventType" required onchange="syncPillsFromSelect(this.value)"
+                                class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 text-white text-sm focus:outline-none focus:border-limeNeon focus:ring-1 focus:ring-limeNeon transition-colors">
+                                <option value="Show Completo en Vivo">Show Completo en Vivo</option>
+                                <option value="Showcase / Evento Privado">Showcase / Evento Privado</option>
+                                <option value="Festival / Cartel Urbano">Festival / Cartel Urbano</option>
+                                <option value="Colaboración / Featuring">Colaboración / Featuring</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Presupuesto estimado o comentarios -->
+                    <div>
+                        <label for="event-details" class="block text-xs font-heading font-bold uppercase tracking-wider text-gray-300 mb-2">
+                            Presupuesto Estimado o Comentarios del Evento <span class="text-limeNeon">*</span>
+                        </label>
+                        <textarea id="event-details" name="eventDetails" rows="4" required placeholder="Indica presupuesto estimado, aforo aproximado, horario del show y tu teléfono/WhatsApp de contacto..."
+                            class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-limeNeon focus:ring-1 focus:ring-limeNeon transition-colors"></textarea>
+                    </div>
+
+                    <!-- Botón Enviar -->
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-limeNeon hover:bg-limeDark text-obsidian font-heading font-extrabold text-sm sm:text-base uppercase tracking-wider transition-all shadow-xl shadow-limeNeon/20 flex items-center justify-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Generar Resumen Ejecutivo de Booking</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- PANEL DE CONFIRMACIÓN Y RESUMEN EJECUTIVO (Oculto inicialmente) -->
+                <div id="booking-confirmation" class="hidden mt-8 pt-8 border-t border-limeNeon/30">
+                    <div class="bg-surface border border-limeNeon/50 rounded-2xl p-6 sm:p-7">
+                        <div class="flex items-start gap-4 mb-5">
+                            <div class="w-11 h-11 rounded-full bg-limeNeon text-obsidian flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-2xl uppercase text-white">
+                                    ¡Resumen Ejecutivo Listo!
+                                </h3>
+                                <p class="text-sm text-gray-300 mt-1">
+                                    Copia tu solicitud con 1 clic y envíala por el canal directo de tu preferencia para confirmar disponibilidad con <strong class="text-limeNeon">Chars RM (01290 Récords)</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Resumen Estructurado -->
+                        <div class="bg-obsidian border border-white/10 rounded-xl p-4 mb-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-mono uppercase text-gray-400">Solicitud Oficial de Contratación</span>
+                                <span class="text-[11px] font-mono text-limeNeon">charsrm.booking@01290records.com</span>
+                            </div>
+                            <pre id="booking-summary-text" class="text-xs sm:text-sm text-gray-200 font-sans whitespace-pre-wrap leading-relaxed"></pre>
+                        </div>
+
+                        <!-- Botones de Acción Post-Envío (Copiar + 3 Canales Directos) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <button type="button" onclick="copyBookingSummary()" class="py-3.5 px-4 rounded-xl bg-limeNeon hover:bg-limeDark text-obsidian font-heading font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-regular fa-copy text-base"></i>
+                                <span>Copiar Resumen</span>
+                            </button>
+
+                            <a href="https://www.instagram.com/charsrm_?dmpr=MTJwOXF5MTJwaGNmNw==" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-instagram text-base"></i>
+                                <span>Instagram DM</span>
+                            </a>
+
+                            <a href="https://www.facebook.com/share/1FG7wfZqdA/" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-facebook-messenger text-base"></i>
+                                <span>Facebook</span>
+                            </a>
+
+                            <a id="mailto-booking-btn" href="mailto:charsrm.booking@01290records.com" class="py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-envelope text-base text-limeNeon"></i>
+                                <span>Enviar Correo</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER CON BRANDING 01290 RÉCORDS Y 4 REDES -->
+    <footer class="bg-charcoal border-t border-white/10 pt-14 pb-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            
+            <!-- Bloque Principal del Footer -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/10">
+                <!-- Branding 01290 Récords + Emblema SVG -->
+                <div class="flex items-center gap-4 text-center md:text-left">
+                    <div class="w-14 h-14 rounded-2xl bg-obsidian border border-limeNeon/40 flex items-center justify-center shrink-0">
+                        <svg class="w-8 h-8 text-limeNeon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="34" height="34" rx="8" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="20" cy="20" r="8" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+                            <path d="M20 7V12M20 28V33M7 20H12M28 20H33" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-2xl tracking-wider uppercase text-white">
+                            CHARS <span class="text-limeNeon">RM</span>
+                        </p>
+                        <p class="font-heading font-bold text-xs tracking-widest uppercase text-gray-400">
+                            01290 RÉCORDS • CDMX, MÉXICO
+                        </p>
+                        <a href="mailto:charsrm.booking@01290records.com" class="text-xs text-limeNeon hover:underline mt-0.5 inline-block">
+                            charsrm.booking@01290records.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enlaces a las 4 Plataformas + Copiar Link Bio -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <a href="https://open.spotify.com/artist/6UKMvrkVtr7J9MAgP3BUrw?si=U1b6-D-rTrKwvU867lAEmA&utm_source=copy-link&sci=spotify%3Acard-config%3A7HdVMZYtkZX4n5xo2n8EiE" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian hover:bg-black border border-white/15 hover:border-limeNeon text-white font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4 text-[#1DB954] fill-current" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        <span>Spotify</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/charsrm_?dmpr=MTJwOXF5MTJwaGNmNw==" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian hover:bg-black border border-white/15 hover:border-limeNeon text-white font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4 text-pink-500 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@charsrm4?_r=1&_t=ZS-9BsjmPUEBL3" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian hover:bg-black border border-white/15 hover:border-limeNeon text-white font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4 text-white fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        <span>TikTok</span>
+                    </a>
+
+                    <a href="https://www.facebook.com/share/1FG7wfZqdA/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian hover:bg-black border border-white/15 hover:border-limeNeon text-white font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4 text-[#1877F2] fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        <span>Facebook</span>
+                    </a>
+
+                    <button type="button" onclick="copyPressKitLink()" class="px-4 py-2.5 rounded-xl bg-limeNeon/15 hover:bg-limeNeon text-limeNeon hover:text-obsidian border border-limeNeon/40 font-heading font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-link"></i>
+                        <span>Copiar Enlace EPK</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Línea Inferior Footer -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>Electronic Press Kit Oficial • Álvaro Obregón, CDMX</p>
+                <p>© 2026 Chars RM • 01290 Récords. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL LIGHTBOX INTERACTIVO PARA GALERÍA DE PRENSA -->
+    <div id="photo-lightbox" onclick="closeLightboxOnBackdrop(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-6">
+        <div class="relative max-w-3xl w-full bg-charcoal border border-limeNeon/40 rounded-2xl overflow-hidden shadow-2xl">
+            <!-- Barra Superior Lightbox -->
+            <div class="flex items-center justify-between px-5 py-3.5 bg-obsidian border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-limeNeon"></span>
+                    <span class="font-heading font-bold text-xs uppercase tracking-wider text-limeNeon">01290 Récords • Archivo Oficial</span>
+                </div>
+                <button type="button" onclick="closeLightbox()" aria-label="Cerrar vista ampliada" class="w-8 h-8 rounded-lg bg-surface hover:bg-limeNeon text-gray-300 hover:text-obsidian flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Contenedor de Imagen -->
+            <div class="bg-obsidian flex items-center justify-center max-h-[68vh] overflow-hidden p-2 sm:p-4">
+                <img id="lightbox-img" src="" alt="Vista previa oficial Chars RM" class="max-h-[64vh] w-auto object-contain rounded-xl">
+            </div>
+
+            <!-- Pie de Foto y Nota de Uso -->
+            <div class="p-5 bg-charcoal border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h4 id="lightbox-title" class="font-display font-bold text-xl sm:text-2xl uppercase text-white"></h4>
+                    <p id="lightbox-caption" class="text-xs sm:text-sm text-gray-300 mt-1"></p>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <a id="lightbox-download" href="#" download class="px-4 py-2.5 rounded-xl bg-limeNeon hover:bg-limeDark text-obsidian font-heading font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Descargar Foto</span>
+                    </a>
+                    <button type="button" onclick="closeLightbox()" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceHover text-white border border-white/15 font-heading font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivo -->
+    <script>
+        // Control del Lightbox de Galería & Press Kit Visual
+        function openLightbox(imageSrc, title, caption) {
+            const lightbox = document.getElementById('photo-lightbox');
+            const imgEl = document.getElementById('lightbox-img');
+            const titleEl = document.getElementById('lightbox-title');
+            const captionEl = document.getElementById('lightbox-caption');
+            const downloadEl = document.getElementById('lightbox-download');
+
+            if (!lightbox || !imgEl) return;
+
+            imgEl.src = imageSrc;
+            imgEl.alt = title;
+            titleEl.textContent = title;
+            captionEl.textContent = caption;
+            downloadEl.href = imageSrc;
+            downloadEl.setAttribute('download', imageSrc);
+
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('photo-lightbox');
+            if (!lightbox) return;
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function closeLightboxOnBackdrop(event) {
+            if (event.target.id === 'photo-lightbox') {
+                closeLightbox();
+            }
+        }
+
+        // Cerrar modales con tecla Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                toggleRiderModal(false);
+            }
+        });
+
+        // Función utilitaria para copiar texto al portapapeles de forma compatible con iframes y móviles
+        function copyTextToClipboard(text, successTitle, successMessage) {
+            try {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-9999px";
+                textArea.style.top = "0";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+
+                if (successful) {
+                    showToast(successTitle, successMessage);
+                } else {
+                    showToast("Aviso", "Selecciona y copia el texto manualmente.");
+                }
+            } catch (err) {
+                console.error("Error al copiar al portapapeles:", err);
+                showToast("Aviso", "No se pudo copiar automáticamente.");
+            }
+        }
+
+        // Mostrar notificación flotante (Toast)
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Control del Modal de Ficha Técnica (Rider Básico)
+        function toggleRiderModal(show) {
+            const modal = document.getElementById('rider-modal');
+            if (!modal) return;
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Copiar Rider Técnico Básico
+        function copyRiderText() {
+            const riderContent = 
+`FICHA TÉCNICA / RIDER BÁSICO — CHARS RM (01290 RÉCORDS)
+- Audio: 1 a 2 micrófonos inalámbricos profesionales (Shure SM58 / Beta 58A).
+- Monitoreo: Mínimo 1 monitor de piso frontal (mezcla limpia voz + pista).
+- Cabina / DJ: Conexión estéreo RCA o XLR para DJ / reproducción WAV/MP3.
+- Logística: Soundcheck de 15 min previo al evento e hidratación en escenario.
+Contacto Booking: charsrm.booking@01290records.com`;
+
+            copyTextToClipboard(
+                riderContent,
+                "Rider Técnico Copiado",
+                "Listo para compartir con el ingeniero o promotor."
+            );
+        }
+
+        // Seleccionar formato desde las píldoras rápidas de booking
+        function selectBookingFormat(buttonEl) {
+            const formatValue = buttonEl.getAttribute('data-format');
+            const selectEl = document.getElementById('event-type');
+            if (selectEl) {
+                selectEl.value = formatValue;
+            }
+            updatePillStyles(formatValue);
+        }
+
+        // Sincronizar píldoras si el usuario cambia el <select>
+        function syncPillsFromSelect(selectedValue) {
+            updatePillStyles(selectedValue);
+        }
+
+        function updatePillStyles(activeFormat) {
+            const pills = document.querySelectorAll('.format-pill');
+            pills.forEach(pill => {
+                const subText = pill.querySelector('span:nth-child(2)');
+                if (pill.getAttribute('data-format') === activeFormat) {
+                    pill.className = "format-pill active-pill text-left p-3.5 rounded-xl bg-limeNeon text-obsidian border border-limeNeon font-heading font-bold text-xs transition-all cursor-pointer";
+                    if (subText) subText.className = "block text-[10px] opacity-80 font-sans font-normal mt-0.5";
+                } else {
+                    pill.className = "format-pill text-left p-3.5 rounded-xl bg-surface hover:bg-surfaceHover text-gray-200 border border-white/15 font-heading font-bold text-xs transition-all cursor-pointer";
+                    if (subText) subText.className = "block text-[10px] text-gray-400 font-sans font-normal mt-0.5";
+                }
+            });
+        }
+
+        // Copiar enlace del Press Kit / página
+        function copyPressKitLink() {
+            const currentUrl = window.location.href;
+            copyTextToClipboard(
+                currentUrl,
+                "Enlace del EPK copiado",
+                "Listo para colocar en bio o enviar a promotores."
+            );
+        }
+
+        // Manejo del formulario de contrataciones y booking
+        const bookingForm = document.getElementById('booking-form');
+        const confirmationPanel = document.getElementById('booking-confirmation');
+        const summaryTextElement = document.getElementById('booking-summary-text');
+        const mailtoBtn = document.getElementById('mailto-booking-btn');
+
+        let generatedBookingText = "";
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const contactName = document.getElementById('contact-name').value.trim();
+            const eventCity = document.getElementById('event-city').value.trim();
+            const eventDate = document.getElementById('event-date').value;
+            const eventType = document.getElementById('event-type').value;
+            const eventDetails = document.getElementById('event-details').value.trim();
+
+            // Formatear fecha legible
+            let formattedDate = eventDate;
+            if (eventDate) {
+                const parts = eventDate.split('-');
+                if (parts.length === 3) {
+                    formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+                }
+            }
+
+            // Construir mensaje ejecutivo estructurado para booking
+            generatedBookingText = 
+`SOLICITUD DE BOOKING — CHARS RM (01290 RÉCORDS)
+--------------------------------------------------
+• Nombre / Promotora: ${contactName}
+• Ciudad / Venue: ${eventCity}
+• Fecha Tentativa: ${formattedDate}
+• Formato / Tipo de Evento: ${eventType}
+• Presupuesto / Comentarios: ${eventDetails}
+--------------------------------------------------
+Enviado desde el Press Kit Oficial de Chars RM.`;
+
+            // Mostrar resumen en pantalla
+            summaryTextElement.textContent = generatedBookingText;
+            confirmationPanel.classList.remove('hidden');
+
+            // Configurar botón mailto directo a charsrm.booking@01290records.com
+            const subject = encodeURIComponent(`Booking Chars RM - ${eventCity} (${formattedDate})`);
+            const body = encodeURIComponent(generatedBookingText);
+            mailtoBtn.setAttribute('href', `mailto:charsrm.booking@01290records.com?subject=${subject}&body=${body}`);
+
+            // Desplazar suavemente hacia el resumen generado
+            confirmationPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            showToast("Resumen ejecutivo listo", "Cópialo o envíalo directo por Instagram, Facebook o Correo.");
+        });
+
+        // Copiar resumen de solicitud al portapapeles
+        function copyBookingSummary() {
+            if (!generatedBookingText) return;
+            copyTextToClipboard(
+                generatedBookingText,
+                "Resumen copiado al portapapeles",
+                "Pégalo directamente en Instagram DM, Facebook o Correo."
+            );
+        }
+    </script>
+</body>
+</html>
